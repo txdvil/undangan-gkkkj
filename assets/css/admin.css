@@ -1,0 +1,29 @@
+.gku-wrap .gku-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 16px 0; }
+.gku-stat { background: #fff; border: 1px solid #dcdcde; border-radius: 8px; padding: 14px 16px; display: flex; flex-direction: column; gap: 2px; }
+.gku-stat span { font-size: 30px; font-weight: 700; line-height: 1.1; color: #5A3A1F; }
+.gku-stat small { color: #646970; }
+.gku-stat-main { background: #5A3A1F; border-color: #5A3A1F; color: #FBF5E5; }
+.gku-stat-main span, .gku-stat-main small { color: #FBF5E5; }
+.gku-filter { margin: 10px 0; display: flex; gap: 6px; flex-wrap: wrap; }
+.gku-table td { vertical-align: top; }
+.gku-badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+.gku-hadir { background: #E3F1E5; color: #1E6B2E; }
+.gku-ragu { background: #FCF0D8; color: #8A5A00; }
+.gku-tidak { background: #F6E0DD; color: #A12F1F; }
+.gku-del { color: #b32d2e; }
+.gku-pending { color: #8A5A00; margin-left: 6px; }
+.gku-panel { background: #fff; border: 1px solid #dcdcde; border-radius: 8px; padding: 6px 20px 14px; margin: 16px 0; max-width: 980px; }
+.gku-label { display: block; font-weight: 600; margin: 14px 0 6px; }
+.gku-link-grid { max-width: 980px; }
+#gku-links { margin-top: 16px; }
+#gku-links td a { word-break: break-all; }
+#gku-links .button { margin: 0 4px 4px 0; }
+.gku-codes li { margin-bottom: 6px; }
+.gku-muted { background: #f0f0f1; color: #646970; }
+.gku-gen-note { background: #fff; border-left: 4px solid #00a32a; padding: 8px 12px; max-width: 960px; }
+.gku-log-title { margin-top: 32px; }
+.gku-log-summary { display: flex; flex-wrap: wrap; gap: 16px; margin: 8px 0 10px; }
+.gku-log-summary strong { font-size: 16px; color: #5A3A1F; }
+.gku-log-table small { color: #646970; }
+.gku-actions .button { margin: 0 4px 4px 0; }
+.gku-log-del { color: #b32d2e !important; }

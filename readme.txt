@@ -1,0 +1,37 @@
+=== Undangan Digital HUT ke-50 GKKKJ ===
+
+Plugin WordPress untuk undangan digital Perayaan Yubelium Emas ke-50
+Gereja Kristen Kalam Kudus Jayapura. Butuh Elementor (versi gratis cukup).
+
+== Cara pasang ==
+1. Pastikan plugin Elementor sudah terpasang dan aktif.
+2. Plugins > Add New > Upload Plugin > pilih undangan-gkkkj.zip > Install > Activate.
+3. Buka menu "Undangan HUT 50" > Pengaturan > klik "Buat Halaman Undangan Otomatis".
+4. Isi Link Google Maps dan URL musik (opsional), lalu Simpan.
+5. Buka menu "Link Nama Tamu" untuk membuat link per tamu dan mengirimnya via WhatsApp.
+
+== Fitur ==
+- Sampul (halaman 1) menjadi layar pembuka dengan nama tamu dari link (?to=Nama).
+- Tombol "Buka Undangan" + musik latar (opsional).
+- Isi undangan (halaman 2), hitung mundur, Simpan ke Kalender, peta lokasi.
+- RSVP: Hadir / Masih ragu / Tidak hadir + jumlah orang. Tamu bisa mengubah jawabannya.
+- Ucapan & Doa: tampil langsung atau ditinjau panitia dulu.
+- Dashboard admin: rekap jumlah tamu, daftar RSVP & ucapan, unduh CSV (Excel).
+- Log link nama tamu: nama yang sudah dibuatkan link, status terkirim, dibuka, dan RSVP.
+- Perlindungan spam: honeypot, jeda waktu, dan batas kiriman per IP (mendukung Cloudflare).
+- Update dari GitHub: tombol "Cek update" di halaman Plugin dan di Pengaturan.
+
+== Catatan ==
+- Tanggal, tempat, dan tombol Kalender/Lokasi di halaman ditulis saat halaman dibuat.
+  Jika diubah di Pengaturan setelahnya, ubah juga teksnya di Elementor
+  (atau buat ulang halaman). Hitung mundur, musik, dan RSVP selalu mengikuti Pengaturan.
+- Jika memakai plugin cache, kecualikan /wp-json/gku/ dari cache.
+- Shortcode: [undangan_sampul] [undangan_tamu] [undangan_countdown] [undangan_rsvp] [undangan_ucapan]
+
+== Changelog ==
+= 1.1.1 =
+- RSVP disimpan per nama tamu: dua link berbeda di satu HP tidak saling menimpa.
+- Batas kiriman per IP dilonggarkan (jaringan seluler/WiFi bersama) dan IP asli dibaca di belakang Cloudflare.
+- Ucapan tidak tampil dobel saat menekan "Lihat ucapan lainnya".
+- Nama tamu di link dicocokkan sampai 100 karakter.
+- Update otomatis dari GitHub + tombol "Cek update".
