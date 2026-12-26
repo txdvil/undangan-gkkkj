@@ -7,13 +7,15 @@
  * gku/v1/ucapan, jadi ucapan yang disembunyikan panitia tidak ikut tampil.
  *
  * Parameter URL (semua opsional):
- *   posisi = kanan | kiri | tengah | kanan-atas | kiri-atas   (bawaan: kanan)
+ *   gaya   = naik (bubble naik dari bawah lalu hilang, separuh layar) | tumpuk (bawaan: naik)
+ *   posisi = kanan | kiri | tengah | kanan-atas | kiri-atas   (bawaan: kanan; gaya naik: kanan/kiri/tengah)
+ *   durasi = detik bubble naik sampai hilang, 6–60 (gaya naik) (bawaan: 14)
  *   maks   = jumlah bubble sekaligus, 1–8                     (bawaan: 4)
- *   jeda   = detik antar bubble, 3–60                         (bawaan: 7)
+ *   jeda   = detik antar bubble, 1–60                         (bawaan: naik 4, tumpuk 7)
  *   skala  = ukuran, 0.5–3                                    (bawaan: 1)
  *   latar  = transparan | hijau | gelap | krem                (bawaan: transparan)
  *   ulang  = 1 tampilkan ulang ucapan lama bergiliran, 0 hanya yang baru (bawaan: 1)
- *   qr     = 1 tampilkan kotak QR "Kirim ucapan Anda"         (bawaan: 0)
+ *   qr     = 1 tampilkan kotak QR + alamat halaman ucapan     (bawaan: 0)
  *   demo   = 1 contoh ucapan untuk mengatur posisi di OBS
  */
 
@@ -47,22 +49,25 @@ function gku_layar_render() {
 		}
 		return max( $min, min( $max, (float) $g[ $key ] ) );
 	};
-	$page  = gku_page_url();
 	$cfg   = array(
 		'rest'   => esc_url_raw( rest_url( 'gku/v1/' ) ),
+		'gaya'   => $pick( 'gaya', array( 'naik', 'tumpuk' ), 'naik' ),
 		'posisi' => $pick( 'posisi', array( 'kanan', 'kiri', 'tengah', 'kanan-atas', 'kiri-atas' ), 'kanan' ),
+		'durasi' => (float) $num( 'durasi', 6, 60, 14 ),
 		'maks'   => (int) $num( 'maks', 1, 8, 4 ),
-		'jeda'   => (float) $num( 'jeda', 3, 60, 7 ),
+		'jeda'   => 0,
 		'skala'  => (float) $num( 'skala', 0.5, 3, 1 ),
 		'latar'  => $pick( 'latar', array( 'transparan', 'hijau', 'gelap', 'krem' ), 'transparan' ),
 		'ulang'  => ! ( isset( $g['ulang'] ) && '0' === (string) $g['ulang'] ),
 		'qr'     => ! empty( $g['qr'] ),
-		'qrUrl'  => $page ? add_query_arg( 'ke', 'ucapan', $page ) : '',
+		'qrUrl'  => gku_ucapan_page_url(),
+		'qrLink' => preg_replace( '#^https?://(www\.)?#', '', untrailingslashit( gku_ucapan_page_url() ) ),
 		'qrText' => 'Kirim ucapan & doa Anda',
 		'demo'   => ! empty( $g['demo'] ),
 		'logo'   => GKU_URL . 'assets/img/logo-50-tahun.jpg',
 	);
-	$ver   = GKU_VERSION;
+	$cfg['jeda'] = (float) $num( 'jeda', 1, 60, 'naik' === $cfg['gaya'] ? 4 : 7 );
+	$ver         = GKU_VERSION;
 	?>
 <!DOCTYPE html>
 <html lang="id">
@@ -76,8 +81,9 @@ function gku_layar_render() {
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&amp;display=swap">
 <link rel="stylesheet" href="<?php echo esc_url( GKU_URL . 'assets/css/layar.css?ver=' . $ver ); ?>">
 </head>
-<body class="gku-layar latar-<?php echo esc_attr( $cfg['latar'] ); ?> posisi-<?php echo esc_attr( $cfg['posisi'] ); ?>" style="--skala: <?php echo esc_attr( $cfg['skala'] ); ?>">
+<body class="gku-layar gaya-<?php echo esc_attr( $cfg['gaya'] ); ?> latar-<?php echo esc_attr( $cfg['latar'] ); ?> posisi-<?php echo esc_attr( $cfg['posisi'] ); ?>" style="--skala: <?php echo esc_attr( $cfg['skala'] ); ?>">
 <div class="gl-stack" aria-live="polite"></div>
+<div class="gl-rise" aria-live="polite"></div>
 <div class="gl-qr" hidden></div>
 <script>window.GKU_LAYAR = <?php echo wp_json_encode( $cfg ); ?>;</script>
 <?php if ( $cfg['qr'] ) : ?>

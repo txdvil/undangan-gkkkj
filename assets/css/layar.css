@@ -141,7 +141,70 @@ body.latar-krem  { background: var(--krem) url('../img/latar-gereja.jpg') center
 .gl-qr-code svg, .gl-qr-code img { display: block; width: 100%; height: 100%; }
 .gl-qr-text { font-size: calc(1.05 * var(--u)); line-height: 1.3; font-weight: 600; }
 .gl-qr-text small { display: block; margin-top: calc(0.35 * var(--u)); font-weight: 400; font-size: calc(0.8 * var(--u)); opacity: .8; }
+.gl-qr-link { display: block; margin-top: calc(0.2 * var(--u)); font-weight: 700; font-size: calc(1 * var(--u)); color: var(--coklat); letter-spacing: .01em; overflow-wrap: anywhere; }
 .gl-qr-text .gl-script { display: block; font-family: 'Great Vibes', cursive; font-weight: 400; font-size: calc(1.9 * var(--u)); line-height: 1.1; color: var(--emas); }
+
+/* ---------- Gaya NAIK: bubble muncul di bawah, naik pelan, lalu hilang ---------- */
+.gl-rise { display: none; }
+.gaya-naik .gl-stack { display: none; }
+.gaya-naik .gl-rise {
+	display: block;
+	position: absolute;
+	top: 0;
+	bottom: calc(2 * var(--u));
+	right: calc(2 * var(--u));
+	width: calc(50vw - 4 * var(--u));
+	overflow: hidden;
+	/* bubble memudar halus di bagian atas */
+	-webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 22%, #000 100%);
+	mask-image: linear-gradient(to bottom, transparent 0, #000 22%, #000 100%);
+}
+.gaya-naik.posisi-kiri .gl-rise, .gaya-naik.posisi-kiri-atas .gl-rise { right: auto; left: calc(2 * var(--u)); }
+.gaya-naik.posisi-tengah .gl-rise { right: 25vw; }
+.gl-riser {
+	position: absolute;
+	bottom: 0;
+	left: 0;
+	width: calc(28 * var(--u));
+	max-width: 92%;
+	padding-bottom: calc(1.2 * var(--u)); /* ruang untuk ekor bubble */
+	will-change: transform, opacity;
+	animation: gl-rise var(--dur, 14s) linear forwards;
+}
+@keyframes gl-rise {
+	0%   { transform: translateY(0); opacity: 0; }
+	5%   { opacity: 1; }
+	62%  { opacity: 1; }
+	100% { transform: translateY(calc(-1 * var(--jarak, 800px))); opacity: 0; }
+}
+.gl-riser .gl-bubble {
+	max-height: none;
+	transition: none;
+	transform-origin: 12% 100%;
+	border-radius: calc(1.4 * var(--u));
+	animation: gl-pop .55s cubic-bezier(.2, 1.45, .45, 1) both;
+}
+.gl-riser.ekor-kanan .gl-bubble { transform-origin: 88% 100%; }
+@keyframes gl-pop {
+	0%   { transform: scale(.3); opacity: 0; }
+	100% { transform: scale(1); opacity: 1; }
+}
+/* ekor balon chat */
+.gl-riser .gl-bubble::after {
+	content: '';
+	position: absolute;
+	bottom: calc(-0.75 * var(--u));
+	left: calc(2.4 * var(--u));
+	width: calc(1.4 * var(--u));
+	height: calc(1.4 * var(--u));
+	background: var(--krem);
+	border-right: calc(0.12 * var(--u)) solid var(--emas-muda);
+	border-bottom: calc(0.12 * var(--u)) solid var(--emas-muda);
+	transform: rotate(45deg) skew(8deg, 8deg);
+	border-bottom-right-radius: calc(0.25 * var(--u));
+}
+.gl-riser.ekor-kanan .gl-bubble::after { left: auto; right: calc(2.4 * var(--u)); }
+.gl-riser .gl-bubble.is-new::after { border-color: var(--emas); }
 
 @media (prefers-reduced-motion: reduce) {
 	.gl-bubble { animation-duration: .01s; transition-duration: .01s; }

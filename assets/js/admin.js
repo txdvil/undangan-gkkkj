@@ -196,14 +196,22 @@
 	'use strict';
 	var url = document.getElementById('gl-url');
 	if (!url) { return; }
-	var ids = ['posisi', 'maks', 'jeda', 'skala', 'latar', 'qr', 'ulang'];
-	var defaults = { posisi: 'kanan', maks: '4', jeda: '7', skala: '1', latar: 'transparan' };
+	var ids = ['gaya', 'durasi', 'posisi', 'maks', 'jeda', 'skala', 'latar', 'qr', 'ulang'];
+	var defaults = { gaya: 'naik', durasi: '14', posisi: 'kanan', maks: '4', jeda: '4', skala: '1', latar: 'transparan' };
+	// jeda bawaan beda per gaya: tulis jeda ke URL bila gaya tumpuk agar tidak memakai 7 detik bawaan halaman
+	document.getElementById('gl-gaya').addEventListener('change', function () {
+		var j = document.getElementById('gl-jeda');
+		if (this.value === 'tumpuk' && j.value === '4') { j.value = '7'; }
+		if (this.value === 'naik' && j.value === '7') { j.value = '4'; }
+	});
 	function build(demo) {
 		var u = new URL(url.getAttribute('data-base'));
 		ids.forEach(function (k) {
 			var el = document.getElementById('gl-' + k);
 			if (k === 'qr') { if (el.checked) { u.searchParams.set('qr', '1'); } return; }
 			if (k === 'ulang') { if (!el.checked) { u.searchParams.set('ulang', '0'); } return; }
+			var gaya = document.getElementById('gl-gaya').value;
+			if (k === 'jeda') { if (el.value !== (gaya === 'naik' ? '4' : '7')) { u.searchParams.set('jeda', el.value); } return; }
 			if (String(el.value) !== defaults[k]) { u.searchParams.set(k, el.value); }
 		});
 		if (demo) { u.searchParams.set('demo', '1'); }

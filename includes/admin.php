@@ -347,16 +347,25 @@ function gku_page_settings_screen() {
 			<h2>Layar ucapan (OBS / videotron)</h2>
 			<p>Halaman khusus yang menampilkan Ucapan &amp; Doa sebagai bubble yang bermunculan. Ucapan baru muncul dalam ±5 detik; jika tidak ada yang baru, ucapan lama ditampilkan bergiliran. Hanya ucapan berstatus <em>Tampil</em> yang muncul.</p>
 			<table class="form-table" role="presentation">
+				<tr><th>Halaman ucapan</th><td>
+					<a href="<?php echo esc_url( gku_ucapan_page_url() ); ?>" target="_blank" rel="noopener"><strong><?php echo esc_html( gku_ucapan_page_url() ); ?></strong></a>
+					<p class="description">Halaman ringan khusus kirim ucapan (untuk QR di layar acara). Ucapan dari sini sama dengan ucapan di undangan.</p></td></tr>
+				<tr><th>Gaya</th><td>
+					<select id="gl-gaya">
+						<option value="naik">Naik — bubble muncul di bawah, naik pelan lalu hilang (separuh layar)</option>
+						<option value="tumpuk">Tumpuk — bubble bertumpuk di sudut</option>
+					</select></td></tr>
+				<tr><th>Lama naik</th><td><input type="number" id="gl-durasi" value="14" min="6" max="60" class="small-text"> detik <span class="description">(gaya Naik)</span></td></tr>
 				<tr><th>Posisi</th><td>
 					<select id="gl-posisi">
-						<option value="kanan">Kanan bawah</option>
-						<option value="kiri">Kiri bawah</option>
-						<option value="tengah">Tengah bawah</option>
+						<option value="kanan">Kanan (QR di kiri)</option>
+						<option value="kiri">Kiri (QR di kanan)</option>
+						<option value="tengah">Tengah</option>
 						<option value="kanan-atas">Kanan atas</option>
 						<option value="kiri-atas">Kiri atas</option>
 					</select></td></tr>
-				<tr><th>Bubble sekaligus</th><td><input type="number" id="gl-maks" value="4" min="1" max="8" class="small-text"></td></tr>
-				<tr><th>Jeda antar bubble</th><td><input type="number" id="gl-jeda" value="7" min="3" max="60" class="small-text"> detik</td></tr>
+				<tr><th>Bubble sekaligus</th><td><input type="number" id="gl-maks" value="4" min="1" max="8" class="small-text"> <span class="description">(gaya Tumpuk)</span></td></tr>
+				<tr><th>Jeda antar bubble</th><td><input type="number" id="gl-jeda" value="4" min="1" max="60" class="small-text"> detik</td></tr>
 				<tr><th>Ukuran</th><td><input type="number" id="gl-skala" value="1" min="0.5" max="3" step="0.1" class="small-text"> &times; <span class="description">(videotron kecil/jauh: 1.5–2)</span></td></tr>
 				<tr><th>Latar</th><td>
 					<select id="gl-latar">
@@ -366,7 +375,7 @@ function gku_page_settings_screen() {
 						<option value="hijau">Hijau (chroma key)</option>
 					</select></td></tr>
 				<tr><th>Lainnya</th><td>
-					<label><input type="checkbox" id="gl-qr"> Tampilkan QR "Kirim ucapan &amp; doa Anda"</label><br>
+					<label><input type="checkbox" id="gl-qr" checked> Tampilkan QR + alamat halaman ucapan</label><br>
 					<label><input type="checkbox" id="gl-ulang" checked> Putar ulang ucapan lama saat tidak ada yang baru</label></td></tr>
 				<tr><th>Alamat untuk OBS</th><td>
 					<input type="text" id="gl-url" class="large-text code" readonly data-base="<?php echo esc_attr( gku_layar_url() ); ?>">

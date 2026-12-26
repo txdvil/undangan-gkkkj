@@ -3,6 +3,8 @@
 	'use strict';
 	var C = window.GKU_LAYAR || {};
 	var stack = document.querySelector('.gl-stack');
+	var rise = document.querySelector('.gl-rise');
+	var lastX = -1;
 	var POLL_MS = 5000;          // cek ucapan baru
 	var POOL_MS = 2 * 60 * 1000; // segarkan daftar ucapan lama (yang disembunyikan panitia ikut hilang)
 	var MAX_POOL = 200;
@@ -92,13 +94,48 @@
 	}
 
 	function removeBubble(el) {
+		if (el && el.classList.contains('gl-riser')) { // gaya naik: hilangkan cepat
+			delete onScreen[el.getAttribute('data-id') || (el.firstChild && el.firstChild.getAttribute('data-id'))];
+			el.style.transition = 'opacity .6s'; el.style.opacity = '0';
+			setTimeout(function () { if (el.parentNode) { el.parentNode.removeChild(el); } }, 700);
+			return;
+		}
 		if (!el || el.classList.contains('is-out')) { return; }
 		delete onScreen[el.getAttribute('data-id')];
 		el.classList.add('is-out');
 		setTimeout(function () { if (el.parentNode) { el.parentNode.removeChild(el); } }, 700);
 	}
 
+	/* Gaya NAIK: bubble muncul di bawah pada posisi mendatar acak, naik, lalu hilang. */
+	function spawnRise(it, isNew) {
+		var riser = document.createElement('div');
+		riser.className = 'gl-riser';
+		riser.style.visibility = 'hidden';
+		riser.appendChild(bubble(it, isNew));
+		rise.appendChild(riser);
+		var areaW = rise.clientWidth, areaH = rise.clientHeight;
+		var w = riser.offsetWidth, h = riser.offsetHeight;
+		var room = Math.max(0, areaW - w);
+		// posisi mendatar acak, tidak terlalu dekat dengan bubble sebelumnya
+		var x = Math.random() * room;
+		for (var i = 0; i < 8 && lastX >= 0 && room > 0 && Math.abs(x - lastX) < room * 0.3; i++) { x = Math.random() * room; }
+		lastX = x;
+		riser.style.left = Math.round(x) + 'px';
+		if (x > room / 2) { riser.classList.add('ekor-kanan'); }
+		riser.style.setProperty('--jarak', Math.round(areaH - h * 0.2) + 'px');
+		riser.style.setProperty('--dur', C.durasi + 's');
+		riser.style.visibility = '';
+		onScreen[it.id] = riser;
+		lastShow = Date.now();
+		riser.addEventListener('animationend', function (e) {
+			if (e.animationName !== 'gl-rise') { return; }
+			if (onScreen[it.id] === riser) { delete onScreen[it.id]; }
+			if (riser.parentNode) { riser.parentNode.removeChild(riser); }
+		});
+	}
+
 	function show(it, isNew) {
+		if (C.gaya === 'naik') { spawnRise(it, isNew); return; }
 		if (onScreen[it.id]) { removeBubble(onScreen[it.id]); }
 		var el = bubble(it, isNew);
 		onScreen[it.id] = el;
@@ -114,6 +151,7 @@
 			show(newQueue.shift(), true);
 			return;
 		}
+		if (C.gaya === 'naik' && (!C.ulang || !pool.length)) { return; }
 		if (!C.ulang || !pool.length) {
 			// tidak ada yang baru: biarkan bubble terakhir pelan-pelan hilang
 			var live = stack.querySelectorAll('.gl-bubble:not(.is-out)');
@@ -143,8 +181,14 @@
 		txt.innerHTML = '<span class="gl-script">Ucapan &amp; Doa</span>';
 		txt.appendChild(document.createTextNode(C.qrText));
 		var sm = document.createElement('small');
-		sm.textContent = 'Pindai kode ini dengan kamera HP';
+		sm.textContent = 'Pindai dengan kamera HP atau buka:';
 		txt.appendChild(sm);
+		if (C.qrLink) {
+			var ln = document.createElement('span');
+			ln.className = 'gl-qr-link';
+			ln.textContent = C.qrLink;
+			txt.appendChild(ln);
+		}
 		box.appendChild(code);
 		box.appendChild(txt);
 		box.hidden = false;

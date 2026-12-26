@@ -106,7 +106,7 @@ function gku_rate_limit( $bucket ) {
 		array(
 			'rsvp'   => 30,  // RSVP baru
 			'rsvpu'  => 40,  // mengubah RSVP
-			'ucapan' => 15,  // ucapan & doa
+			'ucapan' => 40,  // ucapan & doa (banyak jemaat bisa memakai WiFi gereja yang sama)
 			'buka'   => 120, // catatan link dibuka
 		)
 	);

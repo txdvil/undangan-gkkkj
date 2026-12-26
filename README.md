@@ -9,7 +9,7 @@ Plugin WordPress (Elementor gratis) untuk undangan digital **Perayaan Yubelium E
 - RSVP Hadir / Masih ragu / Tidak hadir + jumlah orang; bisa diubah. Disimpan per nama tamu di browser.
 - Ucapan & Doa: langsung tampil atau ditinjau panitia.
 - Admin **Undangan HUT 50**: RSVP, Ucapan & Doa, Link Nama Tamu (generator link + pesan WA + log dikirim/dibuka/RSVP), Pengaturan.
-- **Layar ucapan (OBS / videotron)**: `/?gku_layar=1` menampilkan ucapan sebagai bubble yang bermunculan (latar transparan). Parameter: `posisi`, `maks`, `jeda`, `skala`, `latar`, `ulang`, `qr`, `demo`. Alamatnya bisa dibuat di Pengaturan.
+- **Layar ucapan (OBS / videotron)**: `/?gku_layar=1` menampilkan ucapan sebagai bubble yang bermunculan (latar transparan). Parameter: `gaya` (naik/tumpuk), `durasi`, `posisi`, `maks`, `jeda`, `skala`, `latar`, `ulang`, `qr`, `demo`. Alamatnya bisa dibuat di Pengaturan.
 - Anti-spam: honeypot, jeda waktu, batas kiriman per IP (mendukung Cloudflare).
 - **Update dari GitHub**: tombol *Cek update* di halaman Plugin dan di Pengaturan; mendukung pembaruan otomatis WordPress.
 
@@ -25,7 +25,7 @@ Push tanpa menaikkan versi tidak membuat rilis.
 
 ## Filter
 - `gku_capability` — hak akses menu (bawaan `edit_pages`).
-- `gku_rate_limits` — batas kiriman per IP per 10 menit (`rsvp` 30, `rsvpu` 40, `ucapan` 15, `buka` 120).
+- `gku_rate_limits` — batas kiriman per IP per 10 menit (`rsvp` 30, `rsvpu` 40, `ucapan` 40, `buka` 120).
 - `gku_client_ip` — ubah cara membaca IP pengunjung.
 
 ## Struktur

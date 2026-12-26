@@ -30,6 +30,13 @@ Gereja Kristen Kalam Kudus Jayapura. Butuh Elementor (versi gratis cukup).
 - Shortcode: [undangan_sampul] [undangan_tamu] [undangan_countdown] [undangan_rsvp] [undangan_ucapan]
 
 == Changelog ==
+= 1.3.0 =
+- Halaman khusus Ucapan & Doa di alamat pendek /ucapan/ (ringan, untuk HP), tanpa perlu membuka undangan lengkap.
+- QR di layar OBS sekarang mengarah ke halaman ucapan dan alamatnya ikut ditulis di bawah QR.
+- QR tampil secara bawaan di pembuat alamat layar.
+- Gaya layar baru "Naik" (bawaan): bubble muncul di separuh layar, mulai dari bawah, naik pelan lalu memudar dan hilang. Gaya lama tetap ada sebagai "Tumpuk" (&gaya=tumpuk).
+- Batas kiriman ucapan per IP dinaikkan menjadi 40 per 10 menit (jemaat di WiFi gereja yang sama).
+
 = 1.2.0 =
 - Layar ucapan untuk OBS / videotron: halaman khusus (?gku_layar=1) yang menampilkan Ucapan & Doa sebagai bubble yang bermunculan. Latar transparan untuk OBS Browser Source, atau krem/gelap/hijau.
 - Ucapan baru muncul dalam ±5 detik dengan label BARU; saat sepi, ucapan lama diputar bergiliran.
