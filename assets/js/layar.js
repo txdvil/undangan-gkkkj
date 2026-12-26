@@ -5,6 +5,7 @@
 	var stack = document.querySelector('.gl-stack');
 	var rise = document.querySelector('.gl-rise');
 	var lastX = -1;
+	var side = 0; // posisi dua: 0 = kiri, 1 = kanan, bergantian
 	var POLL_MS = 5000;          // cek ucapan baru
 	var POOL_MS = 2 * 60 * 1000; // segarkan daftar ucapan lama (yang disembunyikan panitia ikut hilang)
 	var MAX_POOL = 200;
@@ -115,13 +116,23 @@
 		rise.appendChild(riser);
 		var areaW = rise.clientWidth, areaH = rise.clientHeight;
 		var w = riser.offsetWidth, h = riser.offsetHeight;
-		var room = Math.max(0, areaW - w);
-		// posisi mendatar acak, tidak terlalu dekat dengan bubble sebelumnya
-		var x = Math.random() * room;
-		for (var i = 0; i < 8 && lastX >= 0 && room > 0 && Math.abs(x - lastX) < room * 0.3; i++) { x = Math.random() * room; }
-		lastX = x;
+		var x, room;
+		if (C.posisi === 'dua') {
+			// bergantian kiri & kanan; bagian tengah (±32%) dibiarkan kosong untuk video
+			var zone = Math.max(w, areaW * 0.34);
+			room = Math.max(0, zone - w);
+			x = side ? areaW - w - Math.random() * room : Math.random() * room;
+			if (side) { riser.classList.add('ekor-kanan'); }
+			side = 1 - side;
+		} else {
+			room = Math.max(0, areaW - w);
+			// posisi mendatar acak, tidak terlalu dekat dengan bubble sebelumnya
+			x = Math.random() * room;
+			for (var i = 0; i < 8 && lastX >= 0 && room > 0 && Math.abs(x - lastX) < room * 0.3; i++) { x = Math.random() * room; }
+			lastX = x;
+			if (x > room / 2) { riser.classList.add('ekor-kanan'); }
+		}
 		riser.style.left = Math.round(x) + 'px';
-		if (x > room / 2) { riser.classList.add('ekor-kanan'); }
 		riser.style.setProperty('--jarak', Math.round(areaH - h * 0.2) + 'px');
 		riser.style.setProperty('--dur', C.durasi + 's');
 		riser.style.visibility = '';

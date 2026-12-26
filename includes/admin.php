@@ -360,6 +360,7 @@ function gku_page_settings_screen() {
 					<select id="gl-posisi">
 						<option value="kanan">Kanan (QR di kiri)</option>
 						<option value="kiri">Kiri (QR di kanan)</option>
+						<option value="dua">Kiri &amp; kanan bergantian (QR di tengah bawah)</option>
 						<option value="tengah">Tengah</option>
 						<option value="kanan-atas">Kanan atas</option>
 						<option value="kiri-atas">Kiri atas</option>

@@ -30,6 +30,9 @@ Gereja Kristen Kalam Kudus Jayapura. Butuh Elementor (versi gratis cukup).
 - Shortcode: [undangan_sampul] [undangan_tamu] [undangan_countdown] [undangan_rsvp] [undangan_ucapan]
 
 == Changelog ==
+= 1.4.0 =
+- Posisi layar baru "Kiri & kanan" (&posisi=dua): bubble naik bergantian di sisi kiri dan kanan, bagian tengah video tetap bersih, QR di tengah bawah.
+
 = 1.3.0 =
 - Halaman khusus Ucapan & Doa di alamat pendek /ucapan/ (ringan, untuk HP), tanpa perlu membuka undangan lengkap.
 - QR di layar OBS sekarang mengarah ke halaman ucapan dan alamatnya ikut ditulis di bawah QR.

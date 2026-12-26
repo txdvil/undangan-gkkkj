@@ -161,6 +161,8 @@ body.latar-krem  { background: var(--krem) url('../img/latar-gereja.jpg') center
 }
 .gaya-naik.posisi-kiri .gl-rise, .gaya-naik.posisi-kiri-atas .gl-rise { right: auto; left: calc(2 * var(--u)); }
 .gaya-naik.posisi-tengah .gl-rise { right: 25vw; }
+.gaya-naik.posisi-dua .gl-rise { left: calc(2 * var(--u)); right: calc(2 * var(--u)); width: auto; }
+.posisi-dua .gl-qr { left: 50%; right: auto; transform: translateX(-50%); bottom: calc(2 * var(--u)); }
 .gl-riser {
 	position: absolute;
 	bottom: 0;

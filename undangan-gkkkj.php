@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Undangan Digital HUT ke-50 GKKKJ
  * Description:       Halaman undangan Elementor (sampul + isi) dengan fitur RSVP, Ucapan & Doa, hitung mundur, musik, dan generator link nama tamu untuk Perayaan Yubelium Emas ke-50 Gereja Kristen Kalam Kudus Jayapura.
- * Version:           1.3.0
+ * Version:           1.4.0
  * Plugin URI:        https://github.com/txdvil/undangan-gkkkj
  * Update URI:        https://github.com/txdvil/undangan-gkkkj
  * Requires at least: 6.0
@@ -14,7 +14,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'GKU_VERSION', '1.3.0' );
+define( 'GKU_VERSION', '1.4.0' );
 define( 'GKU_DB_VERSION', '2' );
 define( 'GKU_FILE', __FILE__ );
 define( 'GKU_DIR', plugin_dir_path( __FILE__ ) );

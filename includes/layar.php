@@ -8,7 +8,7 @@
  *
  * Parameter URL (semua opsional):
  *   gaya   = naik (bubble naik dari bawah lalu hilang, separuh layar) | tumpuk (bawaan: naik)
- *   posisi = kanan | kiri | tengah | kanan-atas | kiri-atas   (bawaan: kanan; gaya naik: kanan/kiri/tengah)
+ *   posisi = kanan | kiri | dua | tengah | kanan-atas | kiri-atas (bawaan: kanan; dua = kiri & kanan bergantian, QR di tengah bawah)
  *   durasi = detik bubble naik sampai hilang, 6–60 (gaya naik) (bawaan: 14)
  *   maks   = jumlah bubble sekaligus, 1–8                     (bawaan: 4)
  *   jeda   = detik antar bubble, 1–60                         (bawaan: naik 4, tumpuk 7)
@@ -52,7 +52,7 @@ function gku_layar_render() {
 	$cfg   = array(
 		'rest'   => esc_url_raw( rest_url( 'gku/v1/' ) ),
 		'gaya'   => $pick( 'gaya', array( 'naik', 'tumpuk' ), 'naik' ),
-		'posisi' => $pick( 'posisi', array( 'kanan', 'kiri', 'tengah', 'kanan-atas', 'kiri-atas' ), 'kanan' ),
+		'posisi' => $pick( 'posisi', array( 'kanan', 'kiri', 'dua', 'tengah', 'kanan-atas', 'kiri-atas' ), 'kanan' ),
 		'durasi' => (float) $num( 'durasi', 6, 60, 14 ),
 		'maks'   => (int) $num( 'maks', 1, 8, 4 ),
 		'jeda'   => 0,
