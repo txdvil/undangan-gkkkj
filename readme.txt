@@ -19,6 +19,7 @@ Gereja Kristen Kalam Kudus Jayapura. Butuh Elementor (versi gratis cukup).
 - Dashboard admin: rekap jumlah tamu, daftar RSVP & ucapan, unduh CSV (Excel).
 - Log link nama tamu: nama yang sudah dibuatkan link, status terkirim, dibuka, dan RSVP.
 - Perlindungan spam: honeypot, jeda waktu, dan batas kiriman per IP (mendukung Cloudflare).
+- Layar ucapan untuk OBS / videotron (Pengaturan > Layar ucapan).
 - Update dari GitHub: tombol "Cek update" di halaman Plugin dan di Pengaturan.
 
 == Catatan ==
@@ -29,6 +30,13 @@ Gereja Kristen Kalam Kudus Jayapura. Butuh Elementor (versi gratis cukup).
 - Shortcode: [undangan_sampul] [undangan_tamu] [undangan_countdown] [undangan_rsvp] [undangan_ucapan]
 
 == Changelog ==
+= 1.2.0 =
+- Layar ucapan untuk OBS / videotron: halaman khusus (?gku_layar=1) yang menampilkan Ucapan & Doa sebagai bubble yang bermunculan. Latar transparan untuk OBS Browser Source, atau krem/gelap/hijau.
+- Ucapan baru muncul dalam ±5 detik dengan label BARU; saat sepi, ucapan lama diputar bergiliran.
+- Pilihan posisi, jumlah bubble, jeda, ukuran, dan kotak QR "Kirim ucapan & doa Anda".
+- Link dari QR (?ke=ucapan) langsung membuka bagian Ucapan & Doa di undangan, tanpa sampul.
+- Pembuat alamat layar + tombol "Coba dengan contoh ucapan" di menu Pengaturan.
+
 = 1.1.1 =
 - RSVP disimpan per nama tamu: dua link berbeda di satu HP tidak saling menimpa.
 - Batas kiriman per IP dilonggarkan (jaringan seluler/WiFi bersama) dan IP asli dibaca di belakang Cloudflare.

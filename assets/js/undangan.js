@@ -70,7 +70,10 @@
 
 	/* ---------- Sampul (section Elementor dengan class gku-cover) ---------- */
 	var cover = $('.gku-cover');
-	if (cover && !isEditor) {
+	var keUcapan = params.get('ke') === 'ucapan'; // dari QR di layar acara
+	if (cover && !isEditor && keUcapan) {
+		cover.style.display = 'none';
+	} else if (cover && !isEditor) {
 		root.classList.add('gku-locked');
 		cover.classList.add('gku-cover-active');
 		if ('scrollRestoration' in history) { history.scrollRestoration = 'manual'; }
@@ -113,6 +116,13 @@
 		}
 	}
 	$$('.gku-open-btn').forEach(function (b) { b.addEventListener('click', openInvitation); });
+
+	if (keUcapan && !isEditor) {
+		window.addEventListener('load', function () {
+			var u = $('.gku-ucapan');
+			if (u) { setTimeout(function () { u.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 300); }
+		});
+	}
 
 	/* ---------- Hitung mundur ---------- */
 	$$('.gku-countdown').forEach(function (el) {

@@ -9,6 +9,7 @@ Plugin WordPress (Elementor gratis) untuk undangan digital **Perayaan Yubelium E
 - RSVP Hadir / Masih ragu / Tidak hadir + jumlah orang; bisa diubah. Disimpan per nama tamu di browser.
 - Ucapan & Doa: langsung tampil atau ditinjau panitia.
 - Admin **Undangan HUT 50**: RSVP, Ucapan & Doa, Link Nama Tamu (generator link + pesan WA + log dikirim/dibuka/RSVP), Pengaturan.
+- **Layar ucapan (OBS / videotron)**: `/?gku_layar=1` menampilkan ucapan sebagai bubble yang bermunculan (latar transparan). Parameter: `posisi`, `maks`, `jeda`, `skala`, `latar`, `ulang`, `qr`, `demo`. Alamatnya bisa dibuat di Pengaturan.
 - Anti-spam: honeypot, jeda waktu, batas kiriman per IP (mendukung Cloudflare).
 - **Update dari GitHub**: tombol *Cek update* di halaman Plugin dan di Pengaturan; mendukung pembaruan otomatis WordPress.
 
@@ -34,8 +35,9 @@ Push tanpa menaikkan versi tidak membuat rilis.
 - `includes/rest.php` — REST `gku/v1` (rsvp, ucapan, buka)
 - `includes/shortcodes.php`, `includes/template.php` — shortcode & desain Elementor
 - `includes/admin.php`, `includes/admin-tamu.php` — menu admin & log link tamu
+- `includes/layar.php` — halaman layar ucapan untuk OBS / videotron
 - `includes/updater.php` — pembaruan dari GitHub Releases
-- `assets/` — CSS, JS, gambar
+- `assets/` — CSS, JS, gambar (`assets/js/vendor/qrcode.js`: qrcode-generator, MIT, © Kazuhiko Arase)
 
 ## Catatan
 - Jangan klik "Buat Halaman Undangan Otomatis" lagi setelah halaman diedit (membuat halaman baru).

@@ -343,6 +343,41 @@ function gku_page_settings_screen() {
 			<?php submit_button( 'Simpan Pengaturan' ); ?>
 		</form>
 
+		<div class="gku-panel" id="gku-layar">
+			<h2>Layar ucapan (OBS / videotron)</h2>
+			<p>Halaman khusus yang menampilkan Ucapan &amp; Doa sebagai bubble yang bermunculan. Ucapan baru muncul dalam ±5 detik; jika tidak ada yang baru, ucapan lama ditampilkan bergiliran. Hanya ucapan berstatus <em>Tampil</em> yang muncul.</p>
+			<table class="form-table" role="presentation">
+				<tr><th>Posisi</th><td>
+					<select id="gl-posisi">
+						<option value="kanan">Kanan bawah</option>
+						<option value="kiri">Kiri bawah</option>
+						<option value="tengah">Tengah bawah</option>
+						<option value="kanan-atas">Kanan atas</option>
+						<option value="kiri-atas">Kiri atas</option>
+					</select></td></tr>
+				<tr><th>Bubble sekaligus</th><td><input type="number" id="gl-maks" value="4" min="1" max="8" class="small-text"></td></tr>
+				<tr><th>Jeda antar bubble</th><td><input type="number" id="gl-jeda" value="7" min="3" max="60" class="small-text"> detik</td></tr>
+				<tr><th>Ukuran</th><td><input type="number" id="gl-skala" value="1" min="0.5" max="3" step="0.1" class="small-text"> &times; <span class="description">(videotron kecil/jauh: 1.5–2)</span></td></tr>
+				<tr><th>Latar</th><td>
+					<select id="gl-latar">
+						<option value="transparan">Transparan (OBS, di atas video kamera)</option>
+						<option value="krem">Krem + ilustrasi gereja (layar penuh / videotron)</option>
+						<option value="gelap">Gelap</option>
+						<option value="hijau">Hijau (chroma key)</option>
+					</select></td></tr>
+				<tr><th>Lainnya</th><td>
+					<label><input type="checkbox" id="gl-qr"> Tampilkan QR "Kirim ucapan &amp; doa Anda"</label><br>
+					<label><input type="checkbox" id="gl-ulang" checked> Putar ulang ucapan lama saat tidak ada yang baru</label></td></tr>
+				<tr><th>Alamat untuk OBS</th><td>
+					<input type="text" id="gl-url" class="large-text code" readonly data-base="<?php echo esc_attr( gku_layar_url() ); ?>">
+					<p><button type="button" class="button" id="gl-copy">Salin alamat</button>
+						<a class="button" id="gl-open" href="#" target="_blank" rel="noopener">Buka</a>
+						<a class="button" id="gl-demo" href="#" target="_blank" rel="noopener">Coba dengan contoh ucapan</a></p></td></tr>
+			</table>
+			<p class="description"><strong>Di OBS:</strong> Sources → + → <em>Browser</em> → tempel alamat di kolom URL, Width 1920, Height 1080 (samakan dengan Canvas OBS). Latar sudah transparan. Klik kanan source → <em>Refresh</em> bila mengubah pengaturan.<br>
+			<strong>Saran saat acara:</strong> ubah <em>Tampilan ucapan</em> menjadi <em>Ditinjau panitia</em> agar ucapan dicek dulu sebelum muncul di layar besar. Ucapan yang disembunyikan akan hilang dari layar dalam ±2 menit.</p>
+		</div>
+
 		<div class="gku-panel">
 			<h2>Versi plugin</h2>
 			<p>Terpasang: <strong><?php echo esc_html( GKU_VERSION ); ?></strong>. Pembaruan diambil dari <a href="https://github.com/<?php echo esc_attr( GKU_GH_REPO ); ?>/releases" target="_blank" rel="noopener">GitHub</a>.</p>

@@ -190,3 +190,40 @@
 		}
 	});
 })();
+
+/* Pembuat alamat layar ucapan (Pengaturan). */
+(function () {
+	'use strict';
+	var url = document.getElementById('gl-url');
+	if (!url) { return; }
+	var ids = ['posisi', 'maks', 'jeda', 'skala', 'latar', 'qr', 'ulang'];
+	var defaults = { posisi: 'kanan', maks: '4', jeda: '7', skala: '1', latar: 'transparan' };
+	function build(demo) {
+		var u = new URL(url.getAttribute('data-base'));
+		ids.forEach(function (k) {
+			var el = document.getElementById('gl-' + k);
+			if (k === 'qr') { if (el.checked) { u.searchParams.set('qr', '1'); } return; }
+			if (k === 'ulang') { if (!el.checked) { u.searchParams.set('ulang', '0'); } return; }
+			if (String(el.value) !== defaults[k]) { u.searchParams.set(k, el.value); }
+		});
+		if (demo) { u.searchParams.set('demo', '1'); }
+		return u.toString();
+	}
+	function update() {
+		url.value = build(false);
+		document.getElementById('gl-open').href = url.value;
+		document.getElementById('gl-demo').href = build(true);
+	}
+	ids.forEach(function (k) {
+		var el = document.getElementById('gl-' + k);
+		el.addEventListener('change', update);
+		el.addEventListener('input', update);
+	});
+	document.getElementById('gl-copy').addEventListener('click', function () {
+		var b = this;
+		url.select();
+		var done = function () { b.textContent = 'Tersalin!'; setTimeout(function () { b.textContent = 'Salin alamat'; }, 1500); };
+		if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(url.value).then(done); } else { document.execCommand('copy'); done(); }
+	});
+	update();
+})();
